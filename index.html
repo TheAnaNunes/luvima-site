@@ -38,10 +38,6 @@ p.lead{font-size:clamp(17px,2.4vw,20px);max-width:540px}
 .soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--r);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(208,45,110,.5)}100%{box-shadow:0 0 0 12px rgba(208,45,110,0)}}
 
-/* intro */
-#splash{position:fixed;inset:0;z-index:100;background:#FFF6F9;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
-#splash video{width:min(86vw,640px);height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 98%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 98%)}
-#splash.out{opacity:0;visibility:hidden}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,transform .4s var(--ease)}
 header.scrolled{background:rgba(255,245,248,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(208,45,110,.12)}
@@ -195,7 +191,6 @@ footer .brand{color:#fff;margin-bottom:8px}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><video id="sv" muted playsinline autoplay preload="auto" poster="media/intro-poster.jpg"><source src="media/intro.mp4" type="video/mp4"></video></div>
 <header id="top"><div class="wrap">
  <a class="brand" href="#"><img src="img/logo.svg" alt="">Luvima</a>
  <a class="link" href="#profissionais">Sou profissional</a>
@@ -371,18 +366,6 @@ footer .brand{color:#fff;margin-bottom:8px}
 var FORMS_URL="https://forms.gle/rofzxhaGawA3HZvH7";
 var f=document.getElementById('forms'); if(FORMS_URL){f.href=FORMS_URL;f.target="_blank";f.rel="noopener"}
 
-// intro com a borboleta animada
-(function(){var sp=document.getElementById('splash'),sv=document.getElementById('sv');if(!sp)return;
- var seen=false;try{seen=sessionStorage.getItem('lvintro')==='1'}catch(e){}
- var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
- function done(){sp.classList.add('out');try{sessionStorage.setItem('lvintro','1')}catch(e){}setTimeout(function(){sp.remove()},900)}
- if(seen||reduce){sp.remove();return}
- document.body.style.overflow='hidden';
- var fin=function(){document.body.style.overflow='';done()};
- sv.addEventListener('ended',fin);sv.addEventListener('error',fin);
- setTimeout(fin,3600);
- var p=sv.play();if(p&&p.catch)p.catch(fin);
-})();
 // título palavra por palavra
 (function(){var h=document.getElementById('h1'),i=0;
  function wrap(n){if(n.nodeType===3){var fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t.trim()){fr.appendChild(document.createTextNode(t));return}
