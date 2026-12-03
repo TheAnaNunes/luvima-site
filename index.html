@@ -1,26 +1,391 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Luvima — Início</title>
-  <style>
-body { font-family: sans-serif; background: #FFF1F4; margin: 0; padding: 24px 16px; color: #3A2D33; line-height: 1.55; }
-main { max-width: 760px; margin: 0 auto; background: white; border-radius: 16px; padding: 24px; }
-h1, h2 { color: #D02D6E; } h2 { margin-top: 28px; font-size: 1.15rem; }
-.meta { color: #8A7680; font-size: 0.9rem; }
-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
-th, td { border: 1px solid #F5C2D6; padding: 8px; text-align: left; vertical-align: top; }
-th { background: #FFF1F4; }
-a { color: #D02D6E; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luvima — beleza marcada em minutos, até na sua casa | São João del-Rei</title>
+<meta name="description" content="Agende manicure, cabelo, sobrancelha e mais com profissionais de São João del-Rei, no salão ou na sua casa. Em breve na Google Play.">
+<meta name="theme-color" content="#FFF5F8">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Luvima — beleza marcada em minutos">
+<meta property="og:description" content="Agende profissionais de beleza em São João del-Rei, até na sua casa.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#D02D6E;--r2:#FF7AA8;--r3:#FFD1E0;--bg:#FFF5F8;--v:#7A1440;--t:#33121F;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.7 Poppins,system-ui,sans-serif;font-weight:300;color:var(--t);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(38px,9vw,76px);color:var(--v)}
+h2{font-size:clamp(30px,6vw,52px);color:var(--v);margin-bottom:18px}
+.serif{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;color:var(--r);letter-spacing:0}
+section{padding:clamp(72px,12vw,140px) 0;position:relative}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--r);margin-bottom:18px}
+p.lead{font-size:clamp(17px,2.4vw,20px);max-width:540px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--r);color:#fff;text-decoration:none;font-weight:500;padding:16px 30px;border-radius:99px;box-shadow:0 10px 30px rgba(208,45,110,.28);transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(208,45,110,.38)}
+.btn.ghost{background:transparent;color:var(--v);box-shadow:none;border:1px solid rgba(122,20,64,.3)}
+.btn.ghost:hover{background:#fff}
+.soon{font-size:14px;color:var(--v);display:inline-flex;align-items:center;gap:8px}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--r);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(208,45,110,.5)}100%{box-shadow:0 0 0 12px rgba(208,45,110,0)}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,transform .4s var(--ease)}
+header.scrolled{background:rgba(255,245,248,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(208,45,110,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:22px;color:var(--r);text-decoration:none;letter-spacing:-.02em}
+.brand img{width:36px;height:auto;animation:flap 5s ease-in-out infinite;transform-origin:center}
+@keyframes flap{0%,90%,100%{transform:scaleX(1)}94%{transform:scaleX(.8)}97%{transform:scaleX(1)}}
+header .link{font-size:14px;font-weight:500;color:var(--v);text-decoration:none;border-bottom:1px solid var(--r2);padding-bottom:2px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:110px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.7;z-index:0;will-change:transform}
+.b1{width:520px;height:520px;background:var(--r3);top:-120px;right:-140px}
+.b2{width:380px;height:380px;background:#ffc0d6;bottom:-100px;left:-120px;opacity:.5}
+.hero .wrap{position:relative;z-index:2;display:grid;gap:56px;align-items:center;width:100%}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px);animation:up .9s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .lead,.hero .cta,.hero .eyebrow{opacity:0;animation:up .9s var(--ease) forwards}
+.hero .eyebrow{animation-delay:.05s}.hero .lead{animation-delay:.85s}.hero .cta{animation-delay:1.05s}
+.hero .lead{margin:26px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center}
+.phones{position:relative;height:min(105vw,520px);display:flex;justify-content:center;opacity:0;animation:up 1.2s .6s var(--ease) forwards}
+.phone img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top}
+.phone{position:absolute;width:min(46vw,235px);border-radius:30px;border:6px solid var(--v);overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(122,20,64,.28)}
+.phone.p1{left:3%;top:20px;transform:rotate(-6deg);animation:float1 7s ease-in-out infinite}
+.phone.p2{right:3%;top:90px;transform:rotate(5deg);animation:float2 8s ease-in-out infinite}
+@keyframes float1{50%{transform:rotate(-6deg) translateY(-14px)}}
+@keyframes float2{50%{transform:rotate(5deg) translateY(12px)}}
+.fly{position:absolute;z-index:1;width:46px;opacity:.9;animation:drift 9s ease-in-out infinite}
+.fly.f1{top:13%;right:10%;width:38px}.fly.f2{top:62%;right:8%;width:54px;animation-delay:-3s}.fly.f3{bottom:6%;left:47%;width:28px;animation-delay:-6s}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(24px,-34px) rotate(10deg)}}
+.hero .ios{opacity:0;animation:up .9s 1.25s var(--ease) forwards;font-size:14px;margin:22px 0 0;color:var(--v)}
+.scroll-hint{display:none;position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:var(--v);opacity:.6;text-transform:uppercase}
+.scroll-hint::after{content:"";display:block;width:1px;height:34px;background:var(--v);margin:8px auto 0;animation:line 2s infinite}
+@keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* faixa */
+.marquee{background:var(--v);color:var(--r3);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 28s linear infinite;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.marquee span{margin:0 26px;color:var(--r2)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.l{transform:translateX(-50px)}.rv.r{transform:translateX(50px)}.rv.z{transform:scale(.92)}
+.rv.in.l,.rv.in.r,.rv.in.z{transform:none}
+
+/* reel */
+.reel{padding:0}
+.vwrap{position:relative;height:min(120vw,640px);overflow:hidden;display:grid;align-items:end}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(122,20,64,.05),rgba(51,18,31,.72))}
+.vtext{position:relative;z-index:2;max-width:1100px;margin:auto;width:100%;padding:0 24px 56px;color:#fff}
+.vtext h2{color:#fff}.vtext .serif{color:#FFD1E0}.vtext p{max-width:460px;font-size:18px;margin:0}
+/* como funciona */
+.how .head{max-width:600px;margin-bottom:60px}
+.steps{display:grid;gap:22px}
+.step{background:linear-gradient(160deg,#fff,#fff0f5);border:1px solid var(--r3);border-radius:30px;padding:36px 30px;position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.step:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(208,45,110,.15)}
+.step .n{font-family:'Playfair Display',serif;font-style:italic;font-size:92px;line-height:1;color:var(--r3);position:absolute;right:20px;top:6px}
+.step h3{font-size:24px;color:var(--v);margin:50px 0 8px}
+
+/* domicílio */
+.home{background:linear-gradient(135deg,#D02D6E,#7A1440);color:#fff;overflow:hidden}
+.home h2{color:#fff}.home .serif{color:var(--r3)}
+.home .eyebrow{color:var(--r3)}
+.home .box{display:grid;gap:40px;align-items:center}
+.home p{font-size:18px;max-width:480px;opacity:.92}
+.home .btn{background:#fff;color:var(--v);margin-top:14px}
+.home .deco{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(90px,24vw,220px);line-height:.9;color:rgba(255,255,255,.1);will-change:transform;user-select:none}
+.home .ring{position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%}
+.ring.a{width:500px;height:500px;right:-160px;top:-160px}.ring.b{width:300px;height:300px;right:-60px;top:-60px}
+
+.vcard{border-radius:36px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.3);border:6px solid rgba(255,255,255,.25);position:relative;z-index:2}
+.vcard video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#FFF5F8}
+/* profissionais */
+.pro .box{display:grid;gap:50px;align-items:center}
+.pro ul{list-style:none;padding:0;margin:30px 0 38px;display:grid;gap:16px}
+.pro li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.pro li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--r3);display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--r);margin-top:2px}
+.pro .card{background:#fff;border:1px solid var(--r3);border-radius:34px;padding:34px;box-shadow:0 30px 60px rgba(208,45,110,.12)}
+.pro .card .tag{display:inline-block;background:var(--r3);color:var(--v);border-radius:99px;font-size:12px;font-weight:500;padding:4px 14px;margin-bottom:16px}
+.pro .card h3{font-size:26px;color:var(--v)}
+
+/* confiança */
+.trust{background:#fff}
+.tgrid{display:grid;gap:20px;margin-top:44px}
+.tgrid div{padding:30px;border-radius:26px;background:var(--bg);border:1px solid var(--r3)}
+.tgrid b{display:block;font-size:19px;font-weight:600;color:var(--v);margin:10px 0 4px}
+.tgrid em{font-style:normal;font-size:30px}
+
+/* ana */
+.ana .box{display:grid;gap:36px;align-items:center;max-width:860px;margin:auto}
+.foto{width:220px;height:220px;border-radius:50%;margin:auto;background:linear-gradient(135deg,var(--r3),var(--r2));display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 10px #fff,0 0 0 11px var(--r3)}
+.foto img.f{width:100%;height:100%;object-fit:cover}.foto img.b{width:96px}
+.ana p{font-size:18px}
+
+/* faq */
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--r3);padding:22px 4px}
+summary{cursor:pointer;font-weight:500;font-size:18px;color:var(--v);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--r);transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;max-width:620px}
+
+/* lista */
+.lista{text-align:center;background:radial-gradient(circle at 50% 0,var(--r3),var(--bg) 70%);overflow:hidden}
+.lista .wrap{position:relative;z-index:2}
+.lista p{max-width:480px;margin:0 auto 34px}
+.lista .btn{font-size:17px;padding:19px 40px}
+.lista .fly{opacity:.5}
+
+footer{background:var(--t);color:#e9cbd8;padding:56px 0 40px;font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+footer .links{display:flex;flex-direction:column;gap:8px}
+footer .brand{color:#fff;margin-bottom:8px}
+
+@media(min-width:820px){
+ .scroll-hint{display:block}
+ .hero .wrap{grid-template-columns:1.05fr 1fr}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .home .box{grid-template-columns:1.1fr 1fr}
+ .pro .box{grid-template-columns:1.1fr 1fr}
+ .tgrid{grid-template-columns:repeat(3,1fr)}
+ .ana .box{grid-template-columns:240px 1fr}
+ .phone{width:235px}
+ .phone.p1{left:8%}.phone.p2{right:8%}
+}
+
+/* web */
+.web .box{display:grid;gap:40px;align-items:center}
+.devices{display:flex;gap:16px;justify-content:center}
+.dv{flex:1;max-width:200px;background:#fff;border:1px solid var(--r3);border-radius:28px;padding:30px 18px;text-align:center;box-shadow:0 20px 40px rgba(208,45,110,.1)}
+.dv b{display:block;font-size:20px;color:var(--v)}.dv span{display:block;font-size:14px;margin:4px 0 10px}
+.dv em{font-style:normal;font-size:12px;background:var(--r3);color:var(--v);padding:3px 12px;border-radius:99px}
+/* parcerias */
+.par{background:var(--t);color:#f6dfe8}
+.par h2{color:#fff}.par .serif{color:var(--r2)}.par .eyebrow{color:var(--r2)}
+.pgrid{display:grid;gap:20px;margin-top:40px}
+.pgrid>div{border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:30px}
+.pgrid b{display:block;font-size:22px;color:#fff;margin-bottom:8px;font-weight:600}
+.pgrid a{display:inline-block;margin-top:16px;color:var(--r2);text-decoration:none;font-weight:500}
+@media(min-width:820px){.web .box{grid-template-columns:1.1fr 1fr}.pgrid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .rv,.hero h1 .w,.hero .lead,.hero .cta,.hero .eyebrow,.phones{opacity:1!important;transform:none!important}
+}
+</style>
 </head>
-<body><main><h1>Luvima</h1>
-<p>Beleza perto de você. O Luvima conecta clientes a profissionais de beleza e bem-estar.</p>
-<ul>
-  <li><a href="/privacidade">Política de Privacidade</a></li>
-  <li><a href="/termos">Termos de Uso</a></li>
-  <li><a href="/excluir-conta">Como excluir sua conta</a></li>
-</ul>
-<p class="meta">Contato: <a href="mailto:appluvima@gmail.com">appluvima@gmail.com</a> · AC Nunes Tecnologia, CNPJ 67.896.371/0001-74</p></main></body>
+<body>
+<header id="top"><div class="wrap">
+ <a class="brand" href="#"><img src="img/logo.svg" alt="">Luvima</a>
+ <a class="link" href="#profissionais">Sou profissional</a>
+</div></header>
+
+<main>
+<section class="hero">
+ <div class="blob b1" data-speed=".15"></div><div class="blob b2" data-speed="-.1"></div>
+ <img class="fly f1" src="img/logo.svg" alt=""><img class="fly f2" src="img/logo.svg" alt=""><img class="fly f3" src="img/logo.svg" alt="">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Feito em São João del-Rei</span>
+   <h1 id="h1">Beleza <span class="serif">marcada</span> em minutos, até na sua casa.</h1>
+   <p class="lead">Agende manicure, cabelo, sobrancelha e muito mais com profissionais da sua cidade. Você escolhe o dia, o horário e se ela vai até você.</p>
+   <div class="cta">
+    <a class="btn" href="#lista">Entrar na lista de espera</a>
+    <span class="soon">Em breve na Google Play</span>
+   </div>
+   <p class="ios">🍎 Usa iPhone? Teremos uma <b>versão web</b> que funciona direto no navegador.</p>
+  </div>
+  <div class="phones" aria-label="Telas do aplicativo Luvima">
+   <div class="phone p1" data-speed=".05"><img src="img/busca.jpg" alt="Tela de busca de profissionais no Luvima" width="420" height="933"></div>
+   <div class="phone p2"><img src="img/agendar.jpg" alt="Tela para escolher dia e horário" width="420" height="933"></div>
+  </div>
+ </div>
+ <div class="scroll-hint">role</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+ <span>✦</span>Unhas<span>✦</span>Cabelo<span>✦</span>Sobrancelha<span>✦</span>Maquiagem<span>✦</span>Estética<span>✦</span>Atendimento a domicílio<span>✦</span>Unhas<span>✦</span>Cabelo<span>✦</span>Sobrancelha<span>✦</span>Maquiagem<span>✦</span>Estética<span>✦</span>Atendimento a domicílio<span>✦</span>Unhas<span>✦</span>Cabelo<span>✦</span>Sobrancelha<span>✦</span>Maquiagem<span>✦</span>Estética<span>✦</span>Atendimento a domicílio<span>✦</span>Unhas<span>✦</span>Cabelo<span>✦</span>Sobrancelha<span>✦</span>Maquiagem<span>✦</span>Estética<span>✦</span>Atendimento a domicílio
+</div></div>
+
+
+<section class="reel"><div class="vwrap">
+ <video id="rv" muted loop playsinline preload="metadata" poster="media/unhas-poster.jpg" aria-hidden="true"><source src="media/unhas.mp4" type="video/mp4"></video>
+ <div class="veil"></div>
+ <div class="vtext">
+  <span class="eyebrow rv" style="color:#FFD1E0">Cada detalhe</span>
+  <h2 class="rv" style="--d:.1s">Cuidado que <span class="serif">dá gosto de ver</span></h2>
+  <p class="rv" style="--d:.2s">Profissionais de verdade, perto de você, no horário que combina com a sua rotina.</p>
+ </div>
+</div></section>
+
+<section class="how" id="como"><div class="wrap">
+ <div class="head">
+  <span class="eyebrow rv">Como funciona</span>
+  <h2 class="rv" style="--d:.1s">Do "preciso me arrumar" ao <span class="serif">horário confirmado</span></h2>
+ </div>
+ <div class="steps">
+  <div class="step rv" style="--d:0s"><span class="n">1</span><h3>Escolha</h3>Veja profissionais perto de você, com fotos, serviços e avaliações de verdade.</div>
+  <div class="step rv" style="--d:.15s"><span class="n">2</span><h3>Agende</h3>Dias e horários livres na hora, sem ficar esperando resposta no WhatsApp.</div>
+  <div class="step rv" style="--d:.3s"><span class="n">3</span><h3>Aproveite</h3>Vá até ela ou receba em casa. Depois, conte como foi.</div>
+ </div>
+</div></section>
+
+<section class="home">
+ <div class="ring a"></div><div class="ring b"></div>
+ <div class="wrap box">
+  <div>
+   <span class="eyebrow rv">Atendimento a domicílio</span>
+   <h2 class="rv" style="--d:.1s">O salão <span class="serif">vai até você</span></h2>
+   <p class="rv" style="--d:.2s">Sem trânsito, sem pressa, sem sair de casa. Escolha as profissionais que atendem a domicílio e marque no seu horário.</p>
+   <a class="btn rv" style="--d:.3s" href="#lista">Quero ser avisada</a>
+  </div>
+  <div class="vcard rv z"><video id="rv2" muted loop playsinline preload="metadata" poster="media/domicilio-poster.jpg" aria-label="Ilustração animada de uma profissional de beleza chegando na casa de uma cliente"><source src="media/domicilio.mp4" type="video/mp4"></video></div>
+ </div>
+</section>
+
+<section class="pro" id="profissionais"><div class="wrap box">
+ <div>
+  <span class="eyebrow rv">Para profissionais</span>
+  <h2 class="rv" style="--d:.1s">Sua agenda, seus clientes, <span class="serif">tudo em um lugar</span></h2>
+  <p class="lead rv" style="--d:.2s">Para manicures, cabeleireiras, esteticistas, maquiadoras e todas as profissionais de beleza.</p>
+  <ul>
+   <li class="rv l" style="--d:.1s"><i>✓</i>Agenda organizada, sem caderninho</li>
+   <li class="rv l" style="--d:.2s"><i>✓</i>Perfil bonito com link para a bio do Instagram</li>
+   <li class="rv l" style="--d:.3s"><i>✓</i>Lembretes e histórico das suas clientes</li>
+  </ul>
+  <a class="btn rv" href="#lista">Quero ser Parceira Fundadora</a>
+ </div>
+ <div class="card rv z">
+  <span class="tag">🦋 Parceiras Fundadoras</span>
+  <h3>As primeiras a chegar entram com <span class="serif">condições especiais</span></h3>
+  <p>Estamos construindo o Luvima junto com as profissionais de São João del-Rei. Sua opinião ajuda a moldar o app.</p>
+ </div>
+</div></section>
+
+
+<section class="web"><div class="wrap box">
+ <div>
+  <span class="eyebrow rv">Android e iPhone</span>
+  <h2 class="rv" style="--d:.1s">Para todo celular, <span class="serif">sem complicação</span></h2>
+  <p class="lead rv" style="--d:.2s">No Android, o app chega na Google Play. No iPhone, você vai poder usar a versão web: abre no navegador e adiciona à tela inicial, sem baixar nada.</p>
+  <a class="btn rv" style="--d:.3s" href="#lista">Quero ser avisada</a>
+ </div>
+ <div class="devices rv z" aria-hidden="true">
+  <div class="dv"><b>Android</b><span>Google Play</span><em>em breve</em></div>
+  <div class="dv"><b>iPhone</b><span>Versão web</span><em>em breve</em></div>
+ </div>
+</div></section>
+
+<section class="trust"><div class="wrap">
+ <span class="eyebrow rv">Confiança</span>
+ <h2 class="rv" style="--d:.1s">Pensado com <span class="serif">cuidado</span></h2>
+ <div class="tgrid">
+  <div class="rv" style="--d:0s"><em>🔒</em><b>Seus dados protegidos</b>Seguimos a LGPD. Você pode excluir sua conta quando quiser.</div>
+  <div class="rv" style="--d:.15s"><em>⭐</em><b>Avaliações reais</b>Só quem foi atendida pode avaliar.</div>
+  <div class="rv" style="--d:.3s"><em>🤝</em><b>Gente da sua cidade</b>Profissionais de São João del-Rei, com nome e rosto.</div>
+ </div>
+</div></section>
+
+<section class="ana"><div class="wrap">
+ <div class="box">
+  <div class="foto rv z">
+   <img class="f" src="img/ana.jpg" alt="Ana, fundadora do Luvima" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+   <img class="b" src="img/logo.svg" alt="" style="display:none">
+  </div>
+  <div>
+   <span class="eyebrow rv">Quem está por trás</span>
+   <h2 class="rv" style="--d:.1s">Oi, eu sou a <span class="serif">Ana</span></h2>
+   <p class="rv" style="--d:.2s">Criei o Luvima porque marcar horário de beleza não precisa ser difícil, e porque as profissionais merecem uma agenda que trabalhe por elas. Estamos começando em São João del-Rei, e eu adoraria ter você com a gente.</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap faq">
+ <span class="eyebrow rv">Dúvidas</span>
+ <h2 class="rv" style="--d:.1s">Perguntas <span class="serif">rápidas</span></h2>
+ <div class="rv" style="--d:.2s">
+  <details><summary>É grátis para clientes?</summary><p>Sim. Baixar e agendar no Luvima não tem custo para clientes.</p></details>
+  <details><summary>Quando o app sai?</summary><p>Estamos finalizando. Entre na lista de espera e avisamos assim que estiver na Google Play.</p></details>
+  <details><summary>Sou profissional. Como me cadastro?</summary><p>Entre na lista de espera e escolha "profissional". As Parceiras Fundadoras são as primeiras a receber acesso.</p></details>
+  <details><summary>Tem para iPhone?</summary><p>Vamos oferecer uma versão web, que abre direto no navegador do iPhone e pode ser adicionada à tela inicial. Entre na lista de espera para saber quando abrir.</p></details>
+  <details><summary>Atende fora de São João del-Rei?</summary><p>Começamos por São João del-Rei e vamos crescer aos poucos.</p></details>
+ </div>
+</div></section>
+
+
+<section class="par" id="parcerias"><div class="wrap">
+ <span class="eyebrow rv">Parcerias</span>
+ <h2 class="rv" style="--d:.1s">Quer crescer <span class="serif">com a gente?</span></h2>
+ <p class="lead rv" style="--d:.2s">O Luvima está nascendo em São João del-Rei e valoriza o comércio e a beleza locais. Se sua marca ou fundo quer apoiar mulheres empreendedoras, vamos conversar.</p>
+ <div class="pgrid">
+  <div class="rv" style="--d:.1s"><b>Patrocínio e apoio</b>Marcas de beleza, comércio e instituições locais que querem apoiar profissionais de beleza e aparecer junto delas.<a href="mailto:appluvima@gmail.com?subject=Patroc%C3%ADnio%20Luvima">Falar sobre patrocínio →</a></div>
+  <div class="rv" style="--d:.25s"><b>Investimento</b>Investidores-anjo, aceleradoras e programas de fomento. Apresentação do projeto sob solicitação.<a href="mailto:appluvima@gmail.com?subject=Investimento%20Luvima">Falar sobre investimento →</a></div>
+ </div>
+</div></section>
+
+<section class="lista" id="lista">
+ <img class="fly f1" src="img/logo.svg" alt=""><img class="fly f2" src="img/logo.svg" alt="">
+ <div class="wrap">
+  <h2 class="rv">Seja a primeira a <span class="serif">saber</span></h2>
+  <p class="rv" style="--d:.1s">Entre na lista de espera e avisamos quando o Luvima chegar. Leva menos de um minuto.</p>
+  <a class="btn rv" style="--d:.2s" id="forms" href="#lista">Quero entrar na lista</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap row">
+ <div><a class="brand" href="#" style="border:0"><img src="img/logo.svg" alt="" style="filter:brightness(0) invert(1)">Luvima</a>Um app da AC Nunes Tecnologia · CNPJ 67.896.371/0001-74<br>São João del-Rei, MG · © 2026</div>
+ <div class="links">
+  <a href="https://instagram.com/luvima.app">Instagram @luvima.app</a>
+  <a href="mailto:appluvima@gmail.com">appluvima@gmail.com</a>
+  <a href="#parcerias">Patrocínio e investimento</a>
+  <a href="/privacidade">Política de privacidade</a>
+  <a href="/termos">Termos de uso</a>
+  <a href="/excluir-conta">Excluir minha conta</a>
+ </div>
+</div></footer>
+
+<script>
+/* Preencha antes de publicar */
+var FORMS_URL="";
+var f=document.getElementById('forms'); if(FORMS_URL){f.href=FORMS_URL;f.target="_blank";f.rel="noopener"}
+
+// título palavra por palavra
+(function(){var h=document.getElementById('h1'),i=0;
+ function wrap(n){if(n.nodeType===3){var fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(t){if(!t.trim()){fr.appendChild(document.createTextNode(t));return}
+  var s=document.createElement('span');s.className='w';s.textContent=t;s.style.animationDelay=(.15+i++*.09)+'s';fr.appendChild(s)});n.replaceWith(fr)}
+  else if(n.nodeType===1){var s2=i;Array.from(n.childNodes).forEach(wrap);}}
+ Array.from(h.childNodes).forEach(wrap);
+ // mantém o destaque serifado
+ h.querySelectorAll('.serif .w').forEach(function(w){w.classList.add('serif')});
+})();
+
+// revelar ao rolar
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+['rv','rv2'].forEach(function(id){var v=document.getElementById(id);if(!v)return;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25}).observe(v)});
+// cabeçalho e paralaxe suave
+var hd=document.getElementById('top'),ps=document.querySelectorAll('[data-speed]'),tick=false;
+function onScroll(){var y=window.scrollY;hd.classList.toggle('scrolled',y>30);
+ ps.forEach(function(el){var r=el.getBoundingClientRect();var off=(r.top+r.height/2-innerHeight/2)*parseFloat(el.dataset.speed);if(!el.classList.contains('phone'))el.style.transform='translateY('+off.toFixed(1)+'px)'});tick=false}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+</script>
+</body>
 </html>
